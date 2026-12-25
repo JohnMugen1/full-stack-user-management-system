@@ -1,0 +1,446 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-soft: #ccfbf1;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ---------- Page layout ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem 2.5rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-title span {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.app-subtitle {
+  margin: 0.4rem 0 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+/* Main area: stacked on mobile */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: -1.5rem auto 0;      /* overlaps the header slightly */
+  padding: 0 1rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Two columns on large screens: form | table */
+@media (min-width: 1024px) {
+  .app-main {
+    grid-template-columns: 320px minmax(0, 1fr); /* minmax(0,..) lets the table scroll instead of overflowing */
+    padding: 0 1.5rem 2.5rem;
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Shared card look (used by both components) ---------- */
+.newUserForm,
+.container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.newUserForm h2,
+.container h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .newUserForm,
+  .container {
+    padding: 1.5rem;
+  }
+}
+
+
+
+
+
+/* ---------- Buttons (shared; UserDetails will reuse these) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.05s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--primary-soft);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+/* ---------- Create user form ---------- */
+.user-form {
+  display: grid;
+  grid-template-columns: 1fr;       /* one column on phones */
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.required {
+  color: var(--danger);
+}
+
+.form-field input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-size: 1rem;                  /* 16px stops iOS from zooming on focus */
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field input::placeholder {
+  color: #94a3b8;
+}
+
+.form-field input:hover {
+  border-color: #cbd5e1;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Error message under the form */
+.form-error {
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-left: 4px solid var(--danger);
+  border-radius: 6px;
+}
+
+/* Tablet: form sits above the table at full width, so use two columns for fields */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .user-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-submit {
+    grid-column: 1 / -1;            /* button spans both columns */
+    width: auto;
+    justify-self: start;
+  }
+}
+
+
+
+/* ---------- Extra button variants ---------- */
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--bg);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------- Card header ---------- */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.card-head h2 {
+  margin: 0;
+}
+
+.badge {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border-radius: 999px;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.empty-state p {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------- Table (desktop / tablet) ---------- */
+.table-wrap {
+  overflow-x: auto;                 /* scrolls sideways instead of breaking the layout */
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.user-table th {
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.user-table th:first-child { border-radius: 8px 0 0 8px; }
+.user-table th:last-child  { border-radius: 0 8px 8px 0; }
+
+.user-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.user-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.user-table tr.is-editing {
+  background: #f0fdfa;
+}
+
+.cell-id {
+  color: var(--muted);
+  width: 3rem;
+}
+
+.cell-name {
+  font-weight: 600;
+}
+
+.col-actions {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.cell-actions {
+  display: flex;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.cell-input {
+  width: 100%;
+  min-width: 90px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cell-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* ---------- Mobile: each row becomes a card ---------- */
+@media (max-width: 767px) {
+  .user-table thead {
+    position: absolute;             /* hidden visually, still readable by screen readers */
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .user-table,
+  .user-table tbody,
+  .user-table tr,
+  .user-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .user-table tr {
+    margin-bottom: 0.9rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .user-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .user-table td:last-child {
+    border-bottom: none;
+  }
+
+  /* Field name shown from the data-label attribute */
+  .user-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .cell-id {
+    display: none;                  /* ID isn't useful on small screens */
+  }
+
+  .cell-input {
+    max-width: 60%;
+    text-align: right;
+  }
+
+  .cell-actions {
+    justify-content: flex-end;
+  }
+
+  .cell-actions::before {
+    display: none;                  /* no "Actions" label, just the buttons */
+  }
+}
